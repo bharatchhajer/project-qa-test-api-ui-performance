@@ -28,7 +28,7 @@ jobs:
           BASE_URL: ${{ vars.STAGING_URL }}
           AUTH_TOKEN: ${{ secrets.TEST_AUTH_TOKEN }}
 
-        - name: Run Rest Assured API tests
+      - name: Run Rest Assured API tests
         working-directory: api-tests/eclipse_2026_06/rest-assured-api-tests
         run: mvn clean test
         env:
