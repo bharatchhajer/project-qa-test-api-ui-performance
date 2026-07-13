@@ -22,7 +22,7 @@ jobs:
           cache: maven
 
       - name: Run E2E tests
-        working-directory: project-qa-test-api-ui-performance/ui-tests/eclipse_2026_06/selenium-ui-tests
+        working-directory: ui-tests/eclipse_2026_06/selenium-ui-tests
         run: mvn clean test -Dgroups=e2e
         env:
           BASE_URL: ${{ vars.STAGING_URL }}
