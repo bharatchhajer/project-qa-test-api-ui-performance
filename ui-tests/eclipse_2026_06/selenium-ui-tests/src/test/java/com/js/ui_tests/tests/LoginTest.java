@@ -1,5 +1,6 @@
 package com.js.ui_tests.tests;
 
+import java.net.URI;
 import java.time.Duration;
 
 import org.openqa.selenium.By;
@@ -27,13 +28,21 @@ public class LoginTest {
 		driver = new ChromeDriver(options);
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait( Duration.ofSeconds(0) );
+		String baseUrl = System.getenv("BASE_URL");
+		if (baseUrl == null) {
+		    baseUrl = "https://thinking-tester-contact-list.herokuapp.com"; 
+		}
+		driver.get( baseUrl );
 		
 		webDriverWait = new WebDriverWait( driver, Duration.ofSeconds(120) );
 	}
 	
 	@Test(groups = "e2e")
 	public void test_valid_login() {
-		driver.get("https://thinking-tester-contact-list.herokuapp.com/");
+		String urlString = URI.create( driver.getCurrentUrl() )
+				.resolve("/")
+				.toString();
+		driver.get( urlString );
 		webDriverWait.until(ExpectedConditions.urlContains("contact-list"));
 		driver.findElement( By.id("email") ).sendKeys( "bharatchhajer.work@gmail.com" );
 		driver.findElement( By.id("password") ).sendKeys( "bharatchhajer" );
