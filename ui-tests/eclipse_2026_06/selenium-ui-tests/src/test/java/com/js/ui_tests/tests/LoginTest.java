@@ -8,8 +8,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.annotations.AfterTest;
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
@@ -18,7 +18,7 @@ public class LoginTest {
 	WebDriver driver = null;
 	WebDriverWait webDriverWait = null;
 	
-	@BeforeTest
+	@BeforeMethod(alwaysRun = true)
 	public void setup() {
 		WebDriverManager.chromedriver().setup();
 		ChromeOptions options = new ChromeOptions();
@@ -41,7 +41,7 @@ public class LoginTest {
 		webDriverWait.until(ExpectedConditions.urlContains("contactList"));
 	}
 	
-	@AfterTest
+	@AfterMethod(alwaysRun = true)
 	public void tearDown() {
 		driver.quit();
 	}
