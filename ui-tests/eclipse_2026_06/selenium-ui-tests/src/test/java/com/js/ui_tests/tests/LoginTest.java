@@ -29,7 +29,7 @@ public class LoginTest {
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait( Duration.ofSeconds(0) );
 		String baseUrl = System.getenv("BASE_URL");
-		if (baseUrl == null) {
+		if (baseUrl == null || baseUrl.trim().equals("")) {
 		    baseUrl = "https://thinking-tester-contact-list.herokuapp.com"; 
 		}
 		driver.get( baseUrl );
