@@ -1,0 +1,36 @@
+name: Automated Test Suite
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  e2e-tests:
+    name: E2E Tests
+    runs-on: ubuntu-latest
+    #needs: unit-and-integration # only run if CI tests pass
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: maven
+
+      - name: Run E2E tests
+        run: mvn clean test -Dgroups=e2e
+        env:
+          BASE_URL: ${{ vars.STAGING_URL }}
+          AUTH_TOKEN: ${{ secrets.TEST_AUTH_TOKEN }}
+
+      - name: Upload failure screenshots
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-screenshots
+          path: target/screenshots/
+          retention-days: 7

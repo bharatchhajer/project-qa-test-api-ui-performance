@@ -1,0 +1,49 @@
+package com.js.ui_tests.tests;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class LoginTest {
+	WebDriver driver = null;
+	WebDriverWait webDriverWait = null;
+	
+	@BeforeTest
+	public void setup() {
+		WebDriverManager.chromedriver().setup();
+		ChromeOptions options = new ChromeOptions();
+		options.addArguments("--headless", "--no-sandbox",
+                    "--disable-dev-shm-usage", "--disable-gpu");
+		driver = new ChromeDriver(options);
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait( Duration.ofSeconds(0) );
+		
+		webDriverWait = new WebDriverWait( driver, Duration.ofSeconds(120) );
+	}
+	
+	@Test(groups = "e2e")
+	public void test_valid_login() {
+		driver.get("https://thinking-tester-contact-list.herokuapp.com/");
+		webDriverWait.until(ExpectedConditions.urlContains("contact-list"));
+		driver.findElement( By.id("email") ).sendKeys( "bharatchhajer.work@gmail.com" );
+		driver.findElement( By.id("password") ).sendKeys( "bharatchhajer" );
+		driver.findElement( By.id("submit") ).click();
+		webDriverWait.until(ExpectedConditions.urlContains("contactList"));
+	}
+	
+	@AfterTest
+	public void tearDown() {
+		driver.quit();
+	}
+
+}
